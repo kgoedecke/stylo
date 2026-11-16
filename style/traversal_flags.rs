@@ -27,6 +27,12 @@ bitflags! {
         /// when we have other non-throttled work to do. With this flag, we
         /// unconditionally tick and process them.
         const FlushThrottledAnimations = 1 << 8;
+        /// A restyle caused only by a device change, such as a new device pixel
+        /// ratio. Lengths snapped to device pixels (border and outline widths)
+        /// get new computed values, but nothing about the element changed, so
+        /// this is not a style change event and starts no transitions. Servo
+        /// builds only; Gecko has no matching flag.
+        const DeviceChangeOnly = 1 << 9;
 
     }
 }

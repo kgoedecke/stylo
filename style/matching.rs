@@ -331,6 +331,14 @@ trait PrivateMatchMethods: TElement {
             None => return false,
         };
 
+        if context
+            .shared
+            .traversal_flags
+            .contains(TraversalFlags::DeviceChangeOnly)
+        {
+            return false;
+        }
+
         if !self.has_css_transitions(context.shared, pseudo_element)
             && !new_style.get_ui().specifies_transitions()
         {
